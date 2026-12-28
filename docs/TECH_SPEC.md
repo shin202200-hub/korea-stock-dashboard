@@ -34,6 +34,7 @@
 | `src/prediction/` | 입력값, 단순 예측, Random Forest, 검증, 시나리오 |
 | `src/simulation/investment.py` | 분할매수, 비용·세금, 과거 재현 |
 | `src/visualization/charts.py` | Plotly 차트 |
+| `src/visualization/tradingview.py` | 공개용 실제 주가 차트(TradingView 위젯) 삽입 코드 |
 | `dashboard/` | 화면별 배치. 계산은 하지 않고 위 함수를 부른다 |
 
 ## 3. 기술스택과 이유

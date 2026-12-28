@@ -41,6 +41,7 @@ if settings.PUBLIC_MODE:
     st.markdown("""
 - 시세·환율·실적(Yahoo Finance, 네이버 금융), 금리(FRED), 뉴스(Google 뉴스)는 재배포가 금지되었거나 허락을 확인하지 못해 넣지 않았습니다.
 - 순위 자료의 출처는 한국예탁결제원 SEIBro와 금융감독원 Open DART입니다. 두 기관이 이 화면을 보증하지 않습니다.
+- '실제 주가 차트'의 시세는 방문자의 브라우저가 TradingView에서 바로 받으며, 이 사이트에 저장하지 않습니다.
 """)
     st.stop()
 st.subheader("직접 내려받아야 하는 자료")

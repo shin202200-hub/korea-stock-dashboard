@@ -13,6 +13,7 @@ from config import settings
 from src import public_data, storage
 from src.analysis.volatility import daily_shocks
 from src.updater import Updater
+from src.visualization import tradingview
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["overview", "stock_detail", "drivers", "forecast", "simulator", "sources", "update"]
@@ -208,3 +209,21 @@ def test_public_pages_say_data_is_fake(page, public, monkeypatch):
     app = AppTest.from_file(str(ROOT / "dashboard" / f"{page}.py"), default_timeout=120).run()
     assert not app.exception, app.exception
     assert "가상 값" in app.warning[0].value
+
+
+def test_real_chart_page_only_embeds_us_stocks(public, monkeypatch):
+    monkeypatch.setattr(settings, "DB_PATH", public)
+    monkeypatch.setattr(settings, "PUBLIC_MODE", True)
+    st.cache_data.clear()
+    app = AppTest.from_file(str(ROOT / "dashboard" / "real_chart.py"), default_timeout=120).run()
+    assert not app.exception, app.exception
+    assert not app.warning and "실제 시세" in app.success[0].value       # 가상 자료 안내와 섞이지 않습니다.
+    assert len(app.button_group(key="real_symbol").options) == settings.TOP_N
+
+
+def test_tradingview_widget_code():
+    html = tradingview.chart_html(settings.STOCKS["TSLA"])
+    assert "NASDAQ:TSLA|12M" in html and "by TradingView" in html and "NASDAQ-TSLA" in html
+    assert tradingview.symbol_of(settings.STOCKS["005930.KS"]) is None
+    with pytest.raises(ValueError):
+        tradingview.chart_html(settings.STOCKS["005930.KS"])

@@ -23,6 +23,8 @@ DART_API_KEY=발급받은 40자리 키
 SEC_USER_AGENT=앱이름 연락받을이메일
 ```
 
+공개용의 TradingView 위젯은 인증키가 필요 없다. [이용약관](https://www.tradingview.com/policies/)에 따라 TradingView 표시를 유지하고 상업적으로 쓰지 않는다.
+
 DART 요청이 실패하면 오류 메시지에 주소를 남기지 않는다. 주소 안에 인증키가 들어 있기 때문이다.
 
 ## Open DART

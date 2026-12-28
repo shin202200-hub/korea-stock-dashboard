@@ -18,4 +18,5 @@ pages = [
 ]
 if settings.PUBLIC_MODE:
     pages.pop()                 # 방문자가 자료를 바꾸지 못하도록 '자료 갱신' 화면을 뺍니다.
+    pages.insert(1, st.Page("dashboard/real_chart.py", title="실제 주가 차트", icon=":material/show_chart:"))
 st.navigation(pages).run()
