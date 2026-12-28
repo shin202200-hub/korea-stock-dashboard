@@ -1,0 +1,9 @@
+.env
+__pycache__/
+.pytest_cache/
+.vscode/
+data/raw/*
+data/processed/*
+data/database/*
+!data/**/.gitkeep
+!data/raw/seibro_us_holdings_20261224.csv
