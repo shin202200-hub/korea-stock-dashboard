@@ -27,6 +27,13 @@ README, .gitignore, license는 추가하지 않는다.
 
 ## 3. 코드 올리기
 
+**올리기 전 검사.** 인증키는 `.env`에만 적는다. `.env.example`은 GitHub에 올라가는 견본이라 `=` 뒤가 비어 있어야 한다.
+
+```bash
+python -m pytest tests/test_secrets.py
+```
+`4 passed`가 나와야 다음으로 넘어간다. `failed`가 나오면 표시된 파일에서 키를 지우고 다시 검사한다.
+
 `사용자이름`은 본인의 GitHub 이름으로 바꾼다. 커밋에 적은 이메일은 누구나 볼 수 있으므로
 [이메일 설정](https://github.com/settings/emails)에 나오는 `noreply` 주소를 쓴다.
 
@@ -37,7 +44,7 @@ git config user.email "noreply로 끝나는 주소"
 git add .
 git status --short
 ```
-`git status` 목록에 `.env`나 `data/database`가 **없어야** 한다. 있으면 멈춘다.
+`git status` 목록에 `.env.example`은 있어도 되지만 `.env`나 `data/database`가 **없어야** 한다. 있으면 멈춘다.
 
 ```bash
 git commit -m "한국 투자자 보유주식 TOP 10 대시보드"
@@ -54,12 +61,18 @@ git push -u origin main
 4. Secrets는 비워 둔다. 공개용은 인증키를 쓰지 않는다.
 5. **Deploy**를 누르고, 나온 주소를 로그인하지 않은 창에서 열어 확인한다.
 
+## 인증키를 실수로 올렸을 때
+
+파일에서 지워도 이미 본 사람이 쓸 수 있고 이전 기록에 남을 수 있다. [Open DART](https://opendart.fss.or.kr)에서
+키를 새로 발급받고, 새 키는 `.env`에만 적는다.
+
 ## 순위를 새로 바꿔 올릴 때
 
 내 대시보드의 '자료 갱신'을 마친 뒤 실행한다. 올리면 웹 주소에도 자동으로 반영된다.
 
 ```bash
 python -m src.pipeline publish
+python -m pytest tests/test_secrets.py
 git add data/public/stocks.db
 git commit -m "순위 갱신"
 git push
